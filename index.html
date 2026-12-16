@@ -124,19 +124,40 @@ tbody tr:hover{background:#fbfaff}
 @media(max-width:850px){.side{width:220px}.main{margin-left:220px;width:calc(100% - 220px)}.content{padding:22px}.hero-side{right:115px;opacity:.42}.hero-copy{max-width:470px}.hero-copy h2{font-size:24px}.dashboard-hero{min-height:205px}.hero-action{position:absolute;right:23px;bottom:22px}}
 @media(max-width:650px){.side{width:62px}.main{margin-left:62px;width:calc(100% - 62px)}.top{height:65px;padding:0 13px}.content{padding:15px 11px 28px}.dashboard-hero{min-height:235px;padding:22px 19px 72px;border-radius:18px;align-items:flex-start}.hero-copy h2{font-size:22px}.hero-copy p{font-size:10px;max-width:260px}.hero-meta{gap:9px;margin-top:12px}.hero-side{right:-25px;top:38px;opacity:.22}.hero-action{right:18px;bottom:17px;padding:10px 13px}.stats{gap:8px}.stat{padding:13px}.statnum{font-size:24px}.stathead{font-size:9px}.staticon{width:31px;height:31px}.welcome h2{font-size:19px}.dashgrid{grid-template-columns:1fr}.panel{border-radius:14px}.ph{padding:14px}.pb{padding:14px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 
+
+/* Simple owner identity and dashboard heading */
+.brand{gap:12px}
+.brand .logo{font-size:17px}
+.brandtext b{font-size:15px;color:#fff}
+.brandtext small{font-size:9px;letter-spacing:1.25px}
+.topidentity{display:flex;align-items:center;gap:9px}
+.topname{font:700 11px "DM Sans";color:#414861}
+.dashboard-welcome{padding:2px 0 18px;margin-bottom:2px}
+.dashboard-welcome h2{font:800 24px "Plus Jakarta Sans";letter-spacing:-.045em}
+.dashboard-welcome p{font-size:11px;color:#858da2}
+@media(max-width:650px){
+ .brand{justify-content:flex-start;padding:13px 7px;gap:6px;overflow:hidden}
+ .brand .logo{width:42px;min-width:42px;height:42px}
+ .brandtext{display:block;min-width:0}
+ .brandtext b{font-size:10px}
+ .brandtext small{font-size:7px;letter-spacing:.7px}
+ .topname{display:none}
+ .dashboard-welcome h2{font-size:19px}
+}
+
 </style></head>
 <body>
 <div class="app">
-<aside class="side"><div class="brand"><div class="logo">HR</div><div class="brandtext"><b>HR Operations</b><small>People Portal</small></div></div>
+<aside class="side"><div class="brand"><div class="logo">N</div><div class="brandtext"><b>Nilay</b><small>HR Operations</small></div></div>
 <nav class="nav">
 <div class="group"><label>Overview</label><button class="active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></button></div>
 <div class="group"><label>People</label><button data-page="employees"><i class="ti ti-users"></i><span>All Employees</span></button><button data-page="active"><i class="ti ti-user-check"></i><span>Active Employees</span></button><button data-page="left"><i class="ti ti-user-x"></i><span>Left Employees</span></button></div>
 <div class="group"><label>HR Operations</label><button data-page="tasks"><i class="ti ti-checklist"></i><span>Task Tracker</span></button><button data-page="reports"><i class="ti ti-chart-bar"></i><span>Reports & Export</span></button></div>
 <div class="group"><label>System</label><button data-page="settings"><i class="ti ti-settings"></i><span>Settings</span></button></div>
 </nav><div class="sidefoot">Workspace status<br><strong><i class="ti ti-circle-filled"></i> Preview version</strong><br>Designed & developed by Nilay</div></aside>
-<main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Your HR operations at a glance</p></div><div class="topright"><div class="date" id="today"></div><div class="avatar">N</div></div></header>
+<main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Your HR operations at a glance</p></div><div class="topright"><div class="date" id="today"></div><div class="topidentity"><span class="topname">Nilay</span><div class="avatar">N</div></div></div></header>
 <div class="content">
-<section class="page active" id="page-dashboard"><section class="dashboard-hero"><div class="hero-copy"><div class="hero-eyebrow"><span class="eyebrow-dot"></span> WORKSPACE OVERVIEW</div><h2>Welcome to your<br><span>HR command centre.</span></h2><p>Manage your people, onboarding and statutory tasks from one clear workspace.</p><div class="hero-meta"><span><i class="ti ti-shield-check"></i> People operations</span><span><i class="ti ti-chart-bar"></i> Workforce insights</span></div></div><div class="hero-side"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-core"><i class="ti ti-users"></i></div><div class="hero-float float-top"><i class="ti ti-user-check"></i><span>People first</span></div><div class="hero-float float-bottom"><i class="ti ti-sparkles"></i><span>Stay organised</span></div></div><button class="btn hero-action" onclick="openEmployee()"><i class="ti ti-plus"></i> Add employee</button></section>
+<section class="page active" id="page-dashboard"><div class="welcome dashboard-welcome"><div><h2>Welcome, Nilay</h2><p>HR Operations overview</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div>
 <div class="notice"><b>Preview mode:</b> This version currently saves data in this browser only. Shared team access and secure cloud storage must be connected before entering real employee information.</div>
 <div class="stats">
 <div class="stat" style="--tone:#7551db;--tonebg:#f0ebff"><div class="stathead">Total Employees <span class="staticon"><i class="ti ti-users"></i></span></div><div class="statnum" id="sTotal">0</div><div class="statnote">All employee records</div></div>
