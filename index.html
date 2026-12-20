@@ -335,6 +335,78 @@ body{background:linear-gradient(180deg,#f7fafb 0%,#f3f7f8 100%);color:#18313c}
  .footer-bottom{font-size:9px;line-height:1.5}
 }
 
+
+/* Final layout polish: clear hierarchy, compact signature, no overflow */
+:root{
+ --brand:#087f8c;--brand2:#075f78;--pale:#e8f7f7;--navy:#102b3a;
+ --bg:#f3f7f8;--line:#e3ebef;--ink:#18313c;--muted:#6d818b;
+ --shadow:0 8px 24px rgba(18,48,64,.055);
+}
+.content{padding-top:28px;padding-bottom:0}
+#page-dashboard .welcome{min-height:104px;padding:20px 24px;margin-bottom:18px;align-items:center}
+#page-dashboard .welcome h2{font-size:26px;letter-spacing:-.045em}
+#page-dashboard .welcome p{font-size:13px}
+.stats{gap:14px;margin-bottom:18px}
+.stat{min-height:130px;padding:17px 18px;border-radius:16px}
+.statnum{font-size:33px;line-height:1.05}
+.stathead{font-size:11px;font-weight:700}
+.statnote{font-size:10px}
+.dashgrid{grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:16px}
+.dashgrid .panel{min-width:0}
+.dashgrid .tablewrap{overflow-x:hidden}
+.dashgrid table{min-width:0;width:100%;table-layout:fixed}
+.dashgrid th,.dashgrid td{padding-left:13px;padding-right:13px}
+.dashgrid th{font-size:9px}
+.dashgrid td{font-size:12px}
+.dashgrid th:first-child,.dashgrid td:first-child{width:32%}
+.dashgrid th:nth-child(2),.dashgrid td:nth-child(2){width:18%}
+.dashgrid th:nth-child(3),.dashgrid td:nth-child(3){width:25%}
+.dashgrid th:nth-child(4),.dashgrid td:nth-child(4){width:25%}
+.ph{min-height:58px}
+.task{gap:11px}
+.taskico{flex:0 0 34px}
+.site-footer{
+ margin:24px -34px 0;
+ min-height:82px;height:auto;
+ padding:12px 20px 13px;
+ background:linear-gradient(105deg,#113748 0%,#126d73 52%,#168b88 100%);
+ border:0;border-radius:0;
+ display:flex;flex-direction:row;align-items:center;justify-content:center;gap:22px;
+ overflow:hidden;position:relative;isolation:isolate;
+}
+.site-footer:before,.site-footer:after{display:none}
+.footer-name{
+ margin:0;font:800 34px/.95 "Plus Jakarta Sans";
+ letter-spacing:.01em;text-indent:0;
+ background:linear-gradient(100deg,#b6f3e4,#fff 50%,#ffdf9c);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:none;
+}
+.footer-bottom{color:#d4e9e8;font:600 10px "DM Sans";letter-spacing:.2px;text-align:left}
+.footer-bottom span{color:#ffd17a;padding:0 4px}
+@media(max-width:1100px){
+ .dashgrid{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr)}
+}
+@media(max-width:850px){
+ .content{padding:22px 22px 0}
+ .dashgrid{grid-template-columns:1fr}
+ .dashgrid .tablewrap{overflow-x:auto}
+ .dashgrid table{min-width:620px}
+ .site-footer{margin:22px -22px 0}
+}
+@media(max-width:650px){
+ .content{padding:15px 11px 0}
+ #page-dashboard .welcome{min-height:unset;padding:16px 14px;gap:10px}
+ #page-dashboard .welcome h2{font-size:21px}
+ .stats{gap:9px}
+ .stat{min-height:112px;padding:13px}
+ .statnum{font-size:26px}
+ .dashgrid{gap:12px}
+ .site-footer{margin:20px -11px 0;min-height:75px;padding:11px 8px;gap:10px;flex-direction:column}
+ .footer-name{font-size:27px}
+ .footer-bottom{font-size:9px;text-align:center}
+}
+
 </style></head>
 <body>
 <div class="app">
@@ -362,7 +434,7 @@ body{background:linear-gradient(180deg,#f7fafb 0%,#f3f7f8 100%);color:#18313c}
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
 <section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export all employee records to CSV. Do not upload sensitive personal information to a public repository.</p><button class="btn primary" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Download employee CSV</button></div></div></section>
 <section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Manage this browser's preview data.</p></div></div><div class="panel"><div class="pb"><h3>Data storage</h3><p style="color:var(--muted)">Preview data is stored in this browser's local storage. It is not shared with other team members or devices.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button> <button class="btn danger" onclick="clearData()"><i class="ti ti-trash"></i> Clear preview data</button></div></div></section>
-<footer class="site-footer"><div class="footer-rule"><span>HR OPERATIONS</span><span>PEOPLE & COMPLIANCE</span></div><div class="footer-name">Nilay</div><div class="footer-bottom">Designed and Developed by Nilay <span>·</span> All rights reserved</div></footer>
+<footer class="site-footer"><div class="footer-name">Nilay</div><div class="footer-bottom">Designed and Developed by Nilay <span>·</span> All rights reserved</div></footer>
 </div></main></div>
 <div class="modalback" id="employeeModal"><div class="modal"><div class="mh"><h3 id="modalTitle">Add Employee</h3><button class="iconbtn" onclick="closeEmployee()"><i class="ti ti-x"></i></button></div><form id="employeeForm"><div class="mb"><input type="hidden" id="editId"><div class="formgrid">
 <div class="field"><label>Employee Code *</label><input id="code" required placeholder="e.g. RHS001"></div><div class="field"><label>Employee Name *</label><input id="name" required placeholder="Full name"></div>
