@@ -871,6 +871,23 @@ tbody tr:hover{background:#f8fbff}
  .site-footer{margin-right:-12px;margin-left:-12px}
 }
 
+
+/* Footer legal line only */
+.footer-credit,.credit-label,.credit-divider,.rights-label{display:none!important}
+.site-footer{
+ min-height:64px;height:auto;padding:14px 20px;
+ display:flex;align-items:center;justify-content:center;
+}
+.footer-legal{
+ color:#fff;font:700 14px/1.4 Inter,"DM Sans",sans-serif;
+ letter-spacing:.02em;text-align:center;
+ text-shadow:0 1px 2px rgba(10,35,70,.12);
+}
+@media(max-width:650px){
+ .site-footer{min-height:58px;padding:12px 10px}
+ .footer-legal{font-size:12px}
+}
+
 </style></head>
 <body>
 <div class="app">
@@ -898,7 +915,7 @@ tbody tr:hover{background:#f8fbff}
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
 <section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export all employee records to CSV. Do not upload sensitive personal information to a public repository.</p><button class="btn primary" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Download employee CSV</button></div></div></section>
 <section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Manage this browser's preview data.</p></div></div><div class="panel"><div class="pb"><h3>Data storage</h3><p style="color:var(--muted)">Preview data is stored in this browser's local storage. It is not shared with other team members or devices.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button> <button class="btn danger" onclick="clearData()"><i class="ti ti-trash"></i> Clear preview data</button></div></div></section>
-<footer class="site-footer"><div class="footer-credit"><span class="credit-label">Designed and Developed by</span><strong>Nilay</strong><span class="credit-divider">·</span><span class="rights-label">All rights reserved</span></div></footer>
+<footer class="site-footer"><div class="footer-legal">© All rights reserved</div></footer>
 </div></main></div>
 <div class="modalback" id="employeeModal"><div class="modal"><div class="mh"><h3 id="modalTitle">Add Employee</h3><button class="iconbtn" onclick="closeEmployee()"><i class="ti ti-x"></i></button></div><form id="employeeForm"><div class="mb"><input type="hidden" id="editId"><div class="formgrid">
 <div class="field"><label>Employee Code *</label><input id="code" required placeholder="e.g. RHS001"></div><div class="field"><label>Employee Name *</label><input id="name" required placeholder="Full name"></div>
