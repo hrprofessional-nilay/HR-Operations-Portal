@@ -1600,9 +1600,10 @@ function exportExcel(){
     ['Software Entry','software'],['ID Card','idcard'],['Employment Status','status']
   ];
   const makeSheet = list => {
-    const rows = list.map(employee => {
+    const rows = list.map((employee, index) => {
       const row = {};
       columns.forEach(([label,key]) => row[label] = employee[key] ?? '');
+      row['Sr.No'] = index + 1;
       return row;
     });
     return XLSX.utils.json_to_sheet(rows, { header: columns.map(x=>x[0]) });
