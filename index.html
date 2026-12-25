@@ -1034,16 +1034,36 @@ tbody tr:hover{background:#f8fbff}
  .main{margin-left:68px;width:calc(100% - 68px)}
 }
 
+
+/* Native sidebar icons: do not depend on remote icon fonts */
+.nav button{gap:12px;padding-left:13px;padding-right:12px}
+.nav button svg{
+ display:block;flex:0 0 20px;width:20px;height:20px;
+ fill:none;stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+ color:#64748b;
+}
+.nav button:hover svg{color:#2563eb}
+.nav button.active svg{color:#2563eb}
+.sidefoot strong svg{
+ display:inline-block;vertical-align:-1px;width:9px;height:9px;
+ fill:#10b981;stroke:none;margin-right:4px;
+}
+@media(max-width:650px){
+ .nav button{gap:0;justify-content:center;padding-left:4px;padding-right:4px}
+ .nav button svg{width:21px;height:21px;flex-basis:21px}
+}
+
 </style></head>
 <body>
 <div class="app">
 <aside class="side"><div class="brand"><div class="logo">N</div><div class="brandtext"><b>Nilay</b><small>HR Operations</small></div></div>
 <nav class="nav">
-<div class="group"><label>Overview</label><button class="active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></button></div>
-<div class="group"><label>People</label><button data-page="employees"><i class="ti ti-users"></i><span>All Employees</span></button><button data-page="active"><i class="ti ti-user-check"></i><span>Active Employees</span></button><button data-page="left"><i class="ti ti-user-x"></i><span>Left Employees</span></button></div>
-<div class="group"><label>HR Operations</label><button data-page="tasks"><i class="ti ti-checklist"></i><span>Task Tracker</span></button><button data-page="reports"><i class="ti ti-chart-bar"></i><span>Reports & Export</span></button></div>
-<div class="group"><label>System</label><button data-page="settings"><i class="ti ti-settings"></i><span>Settings</span></button></div>
-</nav><div class="sidefoot">Workspace status<br><strong><i class="ti ti-circle-filled"></i> Preview version</strong></div></aside>
+<div class="group"><label>Overview</label><button class="active" data-page="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg><span>Dashboard</span></button></div>
+<div class="group"><label>People</label><button data-page="employees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1s5.6 1.7 6.2 5.1"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.8M17 15c2.3.5 3.7 2.1 4.2 5"/></svg><span>All Employees</span></button><button data-page="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1 2.4 0 4.2.8 5.3 2.5"/><path d="m15.5 9.5 2.1 2.1 4-4.2"/></svg><span>Active Employees</span></button><button data-page="left"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1s5.6 1.7 6.2 5.1"/><path d="M16 8h6"/></svg><span>Left Employees</span></button></div>
+<div class="group"><label>HR Operations</label><button data-page="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9"/></svg><span>Task Tracker</span></button><button data-page="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports & Export</span></button></div>
+<div class="group"><label>System</label><button data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a7.7 7.7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h3l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a7.7 7.7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>Settings</span></button></div>
+</nav><div class="sidefoot">Workspace status<br><strong><svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="3"/></svg> Preview version</strong></div></aside>
 <main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Your HR operations at a glance</p></div><div class="topright"><div class="date" id="today"></div></div></header>
 <div class="content">
 <section class="page active" id="page-dashboard"><div class="welcome dashboard-welcome"><div><h2>Welcome, Nilay</h2><p>HR Operations overview</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div>
