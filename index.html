@@ -1054,8 +1054,28 @@ tbody tr:hover{background:#f8fbff}
  .nav button svg{width:21px;height:21px;flex-basis:21px}
 }
 
+
+.login-gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 15%,#dcd5ff 0,transparent 34%),linear-gradient(135deg,#171c34,#30285f 58%,#6652c9)}
+.login-gate.hidden{display:none}.login-card{width:410px;max-width:100%;padding:34px;background:#fff;border:1px solid rgba(255,255,255,.5);border-radius:22px;box-shadow:0 28px 90px rgba(10,13,36,.3);display:flex;flex-direction:column}
+.login-logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#9b83ff,#654ed4);display:grid;place-items:center;color:#fff;font:800 15px "Plus Jakarta Sans";box-shadow:0 8px 22px rgba(112,85,221,.28);margin-bottom:20px}
+.login-eyebrow{font-size:9px;letter-spacing:1.6px;color:#7866ce;font-weight:800}.login-card h2{font:800 25px "Plus Jakarta Sans";letter-spacing:-.05em;color:#20263a;margin:9px 0 7px}
+.login-card p{font-size:12px;line-height:1.6;color:#81899d;margin:0 0 23px}.login-card label{font-size:11px;font-weight:800;color:#586178;margin-bottom:7px}.login-card input{height:44px;font-size:13px}
+.login-submit{height:44px;margin-top:15px;width:100%;font-size:12px}.login-message{min-height:17px;margin-top:8px;color:#c4485c;font-size:11px}
+.login-foot{margin-top:23px;padding-top:16px;border-top:1px solid #eff0f5;color:#8991a5;font-size:10px;display:flex;gap:7px;align-items:center}.login-foot i{color:#159b76;font-size:15px}
+.logout-btn{font-size:10px;padding:8px 11px}@media(max-width:650px){.login-card{padding:27px 23px}.logout-btn{padding:7px 8px;font-size:9px}}
 </style></head>
 <body>
+
+<div id="loginGate" class="login-gate">
+  <form id="loginForm" class="login-card">
+    <div class="login-logo">HR</div><div class="login-eyebrow">RELIABLE HR SOLUTIONS</div>
+    <h2>Welcome back</h2><p>Sign in to access the shared HR Operations workspace.</p>
+    <label for="loginPassword">Team password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter team password">
+    <div id="loginMessage" class="login-message" role="alert"></div>
+    <button class="btn primary login-submit" type="submit">Sign in <i class="ti ti-arrow-right"></i></button>
+    <div class="login-foot"><i class="ti ti-shield-check"></i> Secure shared database access</div>
+  </form>
+</div>
 <div class="app">
 <aside class="side"><div class="brand"><div class="logo">N</div><div class="brandtext"><b>Nilay</b><small>HR Operations</small></div></div>
 <nav class="nav">
@@ -1063,11 +1083,11 @@ tbody tr:hover{background:#f8fbff}
 <div class="group"><label>People</label><button data-page="employees"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1s5.6 1.7 6.2 5.1"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.8M17 15c2.3.5 3.7 2.1 4.2 5"/></svg><span>All Employees</span></button><button data-page="active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1 2.4 0 4.2.8 5.3 2.5"/><path d="m15.5 9.5 2.1 2.1 4-4.2"/></svg><span>Active Employees</span></button><button data-page="left"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20c.6-3.4 2.7-5.1 6.2-5.1s5.6 1.7 6.2 5.1"/><path d="M16 8h6"/></svg><span>Left Employees</span></button></div>
 <div class="group"><label>HR Operations</label><button data-page="tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M11 6h9M4 12l1.5 1.5L8 11M11 12h9M4 18l1.5 1.5L8 17M11 18h9"/></svg><span>Task Tracker</span></button><button data-page="reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports & Export</span></button></div>
 <div class="group"><label>System</label><button data-page="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.5-2.6 1.4-1.1a7.7 7.7 0 0 1 0-2l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h3l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.5 2.6-1.4 1.1a7.7 7.7 0 0 1 0 2Z" transform="translate(-1 -1)"/></svg><span>Settings</span></button></div>
-</nav><div class="sidefoot">Workspace status<br><strong><svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="3"/></svg> Preview version</strong></div></aside>
-<main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Your HR operations at a glance</p></div><div class="topright"><div class="date" id="today"></div></div></header>
+</nav><div class="sidefoot">Workspace status<br><strong><svg viewBox="0 0 8 8" aria-hidden="true"><circle cx="4" cy="4" r="3"/></svg> Cloud database</strong></div></aside>
+<main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p id="pageSub">Your HR operations at a glance</p></div><div class="topright"><button class="btn ghost logout-btn" id="logoutBtn" type="button"><i class="ti ti-logout"></i> Sign out</button><div class="date" id="today"></div></div></header>
 <div class="content">
 <section class="page active" id="page-dashboard"><div class="welcome dashboard-welcome"><div><h2>Welcome, Nilay</h2><p>HR Operations overview</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div>
-<div class="notice"><b>Preview mode:</b> This version currently saves data in this browser only. Shared team access and secure cloud storage must be connected before entering real employee information.</div>
+<div class="notice"><b>Shared workspace:</b> Employee records are loaded from and saved to the central HR database.</div>
 <div class="stats">
 <div class="stat" style="--tone:#0e9f91;--tonebg:#e6f8f4"><div class="stathead">Total Employees <span class="staticon"><i class="ti ti-users"></i></span></div><div class="statnum" id="sTotal">0</div><div class="statnote">All employee records</div></div>
 <div class="stat" style="--tone:#159b70;--tonebg:#e8f8f1"><div class="stathead">Active Employees <span class="staticon"><i class="ti ti-user-check"></i></span></div><div class="statnum" id="sActive">0</div><div class="statnote">Currently working</div></div>
@@ -1080,7 +1100,7 @@ tbody tr:hover{background:#f8fbff}
 <section class="page" id="page-left"><div class="welcome"><div><h2>Left Employees</h2><p>Past employee records retained for reference.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Company</th><th>DOJ</th><th>DOE</th><th>Action</th></tr></thead><tbody id="leftRows"></tbody></table></div></div></section>
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
 <section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export employee records as an Excel workbook (.xlsx), with separate sheets for all, active and left employees.</p><button class="btn primary" onclick="exportExcel()"><i class="ti ti-file-spreadsheet"></i> Download employee Excel</button></div></div></section>
-<section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Manage this browser's preview data.</p></div></div><div class="panel"><div class="pb"><h3>Data storage</h3><p style="color:var(--muted)">Preview data is stored in this browser's local storage. It is not shared with other team members or devices.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button> <button class="btn danger" onclick="clearData()"><i class="ti ti-trash"></i> Clear preview data</button></div></div></section>
+<section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Shared workspace and data backup.</p></div></div><div class="panel"><div class="pb"><h3>Central data storage</h3><p style="color:var(--muted)">Employee records are stored in the shared Turso database and accessed through the authenticated HR Operations API. Sign out when using a shared computer.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button></div></div></section>
 <footer class="site-footer"><div class="footer-legal"><div>© 2026 All rights reserved</div><div class="footer-company">Reliable HR Solutions</div></div></footer>
 </div></main></div>
 <div class="modalback" id="employeeModal"><div class="modal"><div class="mh"><h3 id="modalTitle">Add Employee</h3><button class="iconbtn" onclick="closeEmployee()"><i class="ti ti-x"></i></button></div><form id="employeeForm"><div class="mb"><input type="hidden" id="editId"><div class="formgrid">
@@ -1093,10 +1113,73 @@ tbody tr:hover{background:#f8fbff}
 <div class="field"><label>ID Card</label><select id="idcard"><option>Pending</option><option>Done</option><option>NA</option></select></div></div></div><div class="mf"><button type="button" class="btn ghost" onclick="closeEmployee()">Cancel</button><button class="btn primary" type="submit">Save Employee</button></div></form></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-const KEY='hr_ops_preview_v1';let employees=JSON.parse(localStorage.getItem(KEY)||'[]');
+const API_BASE='https://hr-operations-api.nilaychawhale7.workers.dev';
+const TOKEN_KEY='hr_ops_session_token_v1';
+let apiToken=sessionStorage.getItem(TOKEN_KEY)||'';
+let employees=[];
+
+async function apiRequest(path,options={}){
+  const headers={...(options.headers||{})};
+  if(options.body!==undefined&&!headers['Content-Type'])headers['Content-Type']='application/json';
+  if(apiToken&&path!=='/api/login')headers.Authorization='Bearer '+apiToken;
+  const response=await fetch(API_BASE+path,{...options,headers});
+  let data={};
+  try{data=await response.json()}catch(_){}
+  if(response.status===401&&path!=='/api/login'){
+    apiToken='';sessionStorage.removeItem(TOKEN_KEY);employees=[];renderAll();
+    showLogin('Your session expired. Please sign in again.');
+  }
+  if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
+  return data;
+}
+function showLogin(message){
+  document.getElementById('loginGate').classList.remove('hidden');
+  document.getElementById('loginMessage').textContent=message||'';
+  document.getElementById('loginPassword').value='';
+}
+function hideLogin(){document.getElementById('loginGate').classList.add('hidden')}
+async function loadEmployees(){
+  const data=await apiRequest('/api/employees',{method:'GET'});
+  employees=Array.isArray(data.employees)?data.employees:[];
+  renderAll();
+}
+async function boot(){
+  renderAll();
+  if(!apiToken){showLogin('');return}
+  try{
+    const session=await apiRequest('/api/session',{method:'GET'});
+    if(!session.authenticated)throw new Error('Please sign in.');
+    await loadEmployees();hideLogin();
+  }catch(error){
+    apiToken='';sessionStorage.removeItem(TOKEN_KEY);showLogin('Please sign in to continue.');
+  }
+}
+document.getElementById('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const password=document.getElementById('loginPassword').value;
+  const button=event.currentTarget.querySelector('button[type="submit"]');
+  const message=document.getElementById('loginMessage');
+  button.disabled=true;button.textContent='Signing in...';message.textContent='';
+  try{
+    const data=await apiRequest('/api/login',{method:'POST',body:JSON.stringify({password})});
+    if(!data.authenticated||!data.token)throw new Error('The API did not return a valid session.');
+    apiToken=data.token;sessionStorage.setItem(TOKEN_KEY,apiToken);
+    await loadEmployees();hideLogin();document.getElementById('loginPassword').value='';
+  }catch(error){
+    apiToken='';sessionStorage.removeItem(TOKEN_KEY);
+    message.textContent=error.message||'Sign-in failed. Check the team password.';
+  }finally{
+    button.disabled=false;button.innerHTML='Sign in <i class="ti ti-arrow-right"></i>';
+  }
+});
+function logout(){
+  apiToken='';sessionStorage.removeItem(TOKEN_KEY);employees=[];renderAll();showLogin('You have signed out.');
+}
+document.getElementById('logoutBtn').addEventListener('click',logout);
+
 const titles={dashboard:['Dashboard','Your HR operations at a glance'],employees:['All Employees','Employee directory and records'],active:['Active Employees','Current workforce'],left:['Left Employees','Former employees'],tasks:['Task Tracker','Compliance and onboarding progress'],reports:['Reports & Export','Download and back up your data'],settings:['Settings','Workspace configuration']};
 document.getElementById('today').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
-function save(){localStorage.setItem(KEY,JSON.stringify(employees));renderAll()}
+function save(){renderAll()}
 function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
@@ -1109,9 +1192,40 @@ function renderAll(){let active=employees.filter(e=>e.status==='Active'),left=em
 function openEmployee(e){document.getElementById('employeeForm').reset();document.getElementById('editId').value=e?.id||'';document.getElementById('modalTitle').textContent=e?'Edit Employee':'Add Employee';['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'].forEach(k=>document.getElementById(k).value=e?.[k]??({status:'Active',pf:'Pending',esic:'Pending',software:'Pending',idcard:'Pending'}[k]||''));document.getElementById('employeeModal').classList.add('open')}
 function closeEmployee(){document.getElementById('employeeModal').classList.remove('open')}
 function editEmployee(id){let e=employees.find(x=>x.id===id);if(e)openEmployee(e)}
-document.getElementById('employeeForm').addEventListener('submit',ev=>{ev.preventDefault();let id=editId.value||crypto.randomUUID(),i=employees.findIndex(e=>e.id===id),obj={...(i>=0?employees[i]:{}),id};['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'].forEach(k=>obj[k]=document.getElementById(k).value.trim());if(employees.some(e=>String(e.code||'').toLowerCase()===obj.code.toLowerCase()&&e.id!==id)){toast('Employee code already exists');return}if(obj.doe)obj.status='Left';if(i>=0)employees[i]=obj;else employees.push(obj);closeEmployee();save();toast('Employee saved')});
-function toggleStatus(id){let e=employees.find(x=>x.id===id);if(!e)return;e.status=e.status==='Active'?'Left':'Active';if(e.status==='Left'&&!e.doe)e.doe=new Date().toISOString().slice(0,10);if(e.status==='Active')e.doe='';save();toast(e.status==='Active'?'Employee rejoined':'Employee marked as left')}
-function setTask(id,k,v){let e=employees.find(x=>x.id===id);if(e){e[k]=v;save()}}
+
+document.getElementById('employeeForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const id=document.getElementById('editId').value;
+  const existing=employees.find(e=>String(e.id)===String(id));
+  const obj={};
+  ['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'].forEach(k=>obj[k]=document.getElementById(k).value.trim());
+  if(employees.some(e=>String(e.code||'').toLowerCase()===obj.code.toLowerCase()&&String(e.id)!==String(id))){toast('Employee code already exists');return}
+  if(obj.doe)obj.status='Left';
+  try{
+    if(existing)await apiRequest('/api/employees/'+encodeURIComponent(existing.id),{method:'PUT',body:JSON.stringify({...existing,...obj})});
+    else await apiRequest('/api/employees',{method:'POST',body:JSON.stringify(obj)});
+    await loadEmployees();closeEmployee();toast(existing?'Employee updated':'Employee saved');
+  }catch(error){toast(error.message||'Could not save employee')}
+});
+async function toggleStatus(id){
+  const employee=employees.find(x=>String(x.id)===String(id));if(!employee)return;
+  const updated={...employee,status:employee.status==='Active'?'Left':'Active'};
+  if(updated.status==='Left'&&!updated.doe)updated.doe=new Date().toISOString().slice(0,10);
+  if(updated.status==='Active')updated.doe='';
+  try{
+    await apiRequest('/api/employees/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify(updated)});
+    await loadEmployees();toast(updated.status==='Active'?'Employee rejoined':'Employee marked as left');
+  }catch(error){toast(error.message||'Could not update employee')}
+}
+
+async function setTask(id,k,v){
+  const employee=employees.find(x=>String(x.id)===String(id));if(!employee)return;
+  const updated={...employee,[k]:v};
+  try{
+    await apiRequest('/api/employees/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify(updated)});
+    await loadEmployees();
+  }catch(error){toast(error.message||'Could not update task');await loadEmployees()}
+}
 function exportExcel(){
   if (!window.XLSX) { toast('Excel library is still loading. Please try again.'); return; }
   const columns = [
@@ -1239,99 +1353,85 @@ function employmentState(value, fallback){
   if(['active','working','current','present'].includes(v)) return 'Active';
   return fallback || 'Active';
 }
-function importExcel(ev){
-  const file=ev.target.files?.[0];
-  if(!file) return;
-  try{
-    if(!window.XLSX) throw new Error('Excel reader did not load. Refresh the page and try again.');
-    const workbook=XLSX.read(file,{type:'array',cellDates:true});
-    const importedByCode=new Map();
-    let rowsRead=0,skippedRows=0,recognisedSheets=0;
 
+async function importExcel(ev){
+  const file=ev.target.files?.[0];if(!file)return;
+  try{
+    if(!window.XLSX)throw new Error('Excel reader did not load. Refresh the page and try again.');
+    const workbook=XLSX.read(file,{type:'array',cellDates:true});
+    const importedByCode=new Map();let rowsRead=0,skippedRows=0,recognisedSheets=0;
+    const allowedFields=new Set(['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard']);
     for(const sheetName of workbook.SheetNames){
       const sheet=workbook.Sheets[sheetName];
       const grid=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true,blankrows:false});
-      if(!grid.length) continue;
-
+      if(!grid.length)continue;
       let headerIndex=-1,mapping=[];
       for(let r=0;r<Math.min(grid.length,30);r++){
         const candidate=grid[r].map(fieldForHeader);
-        if(candidate.includes('code') && candidate.includes('name')){
-          headerIndex=r;mapping=candidate;break;
-        }
+        if(candidate.includes('code')&&candidate.includes('name')){headerIndex=r;mapping=candidate;break}
       }
-      if(headerIndex<0) continue;
+      if(headerIndex<0)continue;
       recognisedSheets++;
-
-      const sheetLower=normaliseHeader(sheetName);
-      const sheetStatus=sheetLower.includes('left')?'Left':'Active';
-      const hasPfColumn=mapping.includes('pf');
-      const hasEsicColumn=mapping.includes('esic');
-
+      const sheetLower=normaliseHeader(sheetName),sheetStatus=sheetLower.includes('left')?'Left':'Active';
+      const hasPfColumn=mapping.includes('pf'),hasEsicColumn=mapping.includes('esic');
       for(let r=headerIndex+1;r<grid.length;r++){
         const values=grid[r]||[];
-        if(values.every(v=>v==='' || v===null || v===undefined)) continue;
-
+        if(values.every(v=>v===''||v===null||v===undefined))continue;
         const code=excelCellText(values[mapping.indexOf('code')]).toUpperCase();
         const name=excelCellText(values[mapping.indexOf('name')]);
-        if(!code || !name){skippedRows++;continue;}
-
-        const existing=importedByCode.get(code) ||
-          employees.find(e=>String(e.code||'').toUpperCase()===code);
-        const employee={
-          ...(existing||{}),
-          id:existing?.id || crypto.randomUUID(),
-          status:sheetStatus,
-          pf:existing?.pf || 'Pending',
-          esic:existing?.esic || 'Pending',
-          software:existing?.software || 'Pending',
-          idcard:existing?.idcard || 'Pending'
-        };
-
+        if(!code||!name){skippedRows++;continue}
+        const employee={code,name,status:sheetStatus,pf:'Pending',esic:'Pending',software:'Pending',idcard:'Pending'};
         mapping.forEach((field,index)=>{
-          if(!field) return;
+          if(!allowedFields.has(field))return;
           const raw=values[index];
-          if(field==='status') employee.status=employmentState(raw,sheetStatus);
-          else if(field==='doj' || field==='doe' || field==='dob') employee[field]=excelDate(raw);
-          else if(['pf','esic','software','idcard'].includes(field)) employee[field]=taskState(raw);
+          if(field==='status')employee.status=employmentState(raw,sheetStatus);
+          else if(field==='doj'||field==='doe')employee[field]=excelDate(raw);
+          else if(['pf','esic','software','idcard'].includes(field))employee[field]=taskState(raw);
           else employee[field]=excelCellText(raw);
         });
-
-        if(!hasPfColumn) employee.pf=String(employee.uan||'').trim()?'Done':'Pending';
+        if(!hasPfColumn){
+          const uanIndex=mapping.indexOf('uan');
+          employee.pf=uanIndex>=0&&excelCellText(values[uanIndex])?'Done':'Pending';
+        }
         if(!hasEsicColumn){
-          const esicValue=String(employee.esicNumber||'').trim().toLowerCase();
+          const esicIndex=mapping.indexOf('esicNumber');
+          const esicValue=esicIndex>=0?excelCellText(values[esicIndex]).toLowerCase():'';
           employee.esic=!esicValue?'Pending':(['na','n/a','not applicable'].includes(esicValue)?'NA':'Done');
         }
-
-        if(sheetLower.includes('left')) employee.status='Left';
-        importedByCode.set(code,employee);
-        rowsRead++;
+        if(sheetLower.includes('left'))employee.status='Left';
+        importedByCode.set(code,employee);rowsRead++;
       }
     }
-
-    if(!recognisedSheets) throw new Error('No supported employee sheets found. Expected Employee Code and Employee Names columns.');
-    if(!importedByCode.size) throw new Error('No valid employee rows found. Each row must have Employee Code and Employee Name.');
-
-    let added=0,updated=0;
-    const merged=new Map(employees.map(e=>[String(e.code||'').toUpperCase(),e]));
-    for(const [code,employee] of importedByCode){
-      if(merged.has(code)) updated++; else added++;
-      merged.set(code,employee);
+    if(!recognisedSheets)throw new Error('No supported employee sheets found. Expected Employee Code and Employee Names columns.');
+    if(!importedByCode.size)throw new Error('No valid employee rows found. Each row must have Employee Code and Employee Name.');
+    const privacyNote='Only supported directory fields are uploaded. PAN, Aadhaar, UAN and ESIC numbers, salary components, date of birth, qualification and experience are not stored by this API.';
+    if(!confirm('Sync '+importedByCode.size+' employee record(s) to the shared HR database?\n\n'+privacyNote))return;
+    const currentByCode=new Map(employees.map(e=>[String(e.code||'').toUpperCase(),e]));
+    const entries=[...importedByCode.entries()];let added=0,updated=0,failed=[];
+    const batchSize=5;
+    for(let offset=0;offset<entries.length;offset+=batchSize){
+      const batch=entries.slice(offset,offset+batchSize);
+      const results=await Promise.allSettled(batch.map(async([code,record])=>{
+        const current=currentByCode.get(code),payload=current?{...current,...record}:record;
+        const result=current
+          ?await apiRequest('/api/employees/'+encodeURIComponent(current.id),{method:'PUT',body:JSON.stringify(payload)})
+          :await apiRequest('/api/employees',{method:'POST',body:JSON.stringify(payload)});
+        currentByCode.set(code,{...payload,...(result.employee||{})});
+        return current?'updated':'added';
+      }));
+      results.forEach((result,index)=>{
+        if(result.status==='fulfilled'){if(result.value==='updated')updated++;else added}
+        else failed.push({code:batch[index][0],message:String(result.reason?.message||result.reason)});
+      });
+      toast('Syncing Excel: '+Math.min(offset+batch.length,entries.length)+' / '+entries.length);
     }
-    employees=[...merged.values()];
-    save();
-    toast('Excel import complete: '+added+' added, '+updated+' updated');
-
-    const messages=['Imported '+rowsRead+' valid rows: '+added+' added, '+updated+' updated.'];
-    if(skippedRows) messages.push(skippedRows+' non-empty row(s) were skipped because Employee Code or Employee Name was blank. Correct these rows in Excel and import again.');
-    if(messages.length>1) alert(messages.join('\n\n'));
-  }catch(error){
-    console.error(error);
-    alert(error.message || 'Could not read this Excel workbook.');
-  }finally{
-    ev.target.value='';
-  }
+    await loadEmployees();
+    alert('Excel sync finished. '+added+' added, '+updated+' updated, '+failed.length+' failed.'+(skippedRows?' '+skippedRows+' row(s) skipped for missing code or name.':'')+'\n\n'+privacyNote);
+    if(failed.length)console.error('Excel sync failures',failed);
+    toast('Excel sync finished');
+  }catch(error){console.error(error);alert(error.message||'Could not sync this Excel workbook.')}
+  finally{ev.target.value=''}
 }
 document.getElementById('employeeModal').addEventListener('click',e=>{if(e.target.id==='employeeModal')closeEmployee()});
-renderAll();
+boot();
 </script></body></html>
