@@ -905,6 +905,135 @@ tbody tr:hover{background:#f8fbff}
   .footer-company{font-size:16px}
 }
 
+
+/* Sidebar v2: quiet, structured, consistent navigation */
+.side{
+ width:252px;
+ background:#ffffff;
+ border-right:1px solid #e7ebf0;
+ box-shadow:2px 0 12px rgba(15,23,42,.025);
+ color:#1e293b;
+}
+.brand{
+ min-height:88px;
+ padding:18px 20px;
+ gap:13px;
+ background:#fff;
+ border-bottom:1px solid #edf0f4;
+}
+.brand .logo{
+ width:46px;height:46px;min-width:46px;
+ border-radius:13px;
+ background:linear-gradient(135deg,#2563eb 0%,#0ea5e9 55%,#14b8a6 100%);
+ box-shadow:0 4px 10px rgba(37,99,235,.14);
+}
+.brandtext b{
+ color:#172033;
+ font:800 18px/1.2 "Plus Jakarta Sans",sans-serif;
+ letter-spacing:-.035em;
+}
+.brandtext small{
+ color:#7b8798;
+ font:700 9px/1.4 Inter,"DM Sans",sans-serif;
+ letter-spacing:1.5px;
+ margin-top:4px;
+}
+.nav{padding:22px 13px 16px}
+.group{margin:0 0 21px}
+.group label{
+ display:block;
+ padding:0 12px 9px;
+ color:#98a2b3;
+ font:800 10px/1.3 Inter,"DM Sans",sans-serif;
+ letter-spacing:1.35px;
+ text-transform:uppercase;
+}
+.nav button{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ width:100%;
+ min-height:43px;
+ margin:2px 0;
+ padding:10px 12px;
+ border:1px solid transparent;
+ border-radius:9px;
+ background:transparent;
+ color:#475569;
+ text-align:left;
+ font:650 14px/1.3 Inter,"DM Sans",sans-serif;
+ transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.nav button i{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:20px;
+ min-width:20px;
+ color:#8491a3;
+ font-size:18px;
+}
+.nav button:hover{
+ background:#f6f8fb;
+ color:#1e40af;
+}
+.nav button:hover i{color:#2563eb}
+.nav button.active{
+ color:#174ea6;
+ background:#edf4ff;
+ border-color:#dbeafe;
+ box-shadow:none;
+ font-weight:750;
+}
+.nav button.active i{color:#2563eb}
+.nav button.active:before{
+ content:"";
+ position:absolute;
+ left:-1px;
+ top:9px;
+ bottom:9px;
+ width:3px;
+ height:auto;
+ border-radius:0 4px 4px 0;
+ background:linear-gradient(180deg,#2563eb,#06b6d4);
+ box-shadow:none;
+}
+.sidefoot{
+ padding:15px 20px 17px;
+ background:#fbfcfe;
+ border-top:1px solid #edf0f4;
+ color:#8792a3;
+ font:500 11px/1.7 Inter,"DM Sans",sans-serif;
+}
+.sidefoot strong{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ margin-top:3px;
+ color:#0f9879;
+ font:700 11px/1.5 Inter,"DM Sans",sans-serif;
+}
+@media(max-width:1100px){
+ .side{width:232px}
+ .main{margin-left:232px;width:calc(100% - 232px)}
+}
+@media(max-width:850px){
+ .side{width:218px}
+ .main{margin-left:218px;width:calc(100% - 218px)}
+}
+@media(max-width:650px){
+ .side{width:68px}
+ .brand{min-height:70px;padding:12px 8px;justify-content:center;gap:0}
+ .brand .logo{width:46px;height:46px;min-width:46px}
+ .brandtext,.nav label,.nav button span,.sidefoot{display:none}
+ .nav{padding:16px 6px}
+ .group{margin-bottom:15px}
+ .nav button{justify-content:center;min-height:46px;padding:10px 4px}
+ .nav button i{font-size:20px}
+ .nav button.active:before{left:-1px;top:10px;bottom:10px}
+ .main{margin-left:68px;width:calc(100% - 68px)}
+}
+
 </style></head>
 <body>
 <div class="app">
