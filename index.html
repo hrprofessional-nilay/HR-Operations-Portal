@@ -1420,7 +1420,7 @@ async function importExcel(ev){
         return current?'updated':'added';
       }));
       results.forEach((result,index)=>{
-        if(result.status==='fulfilled'){if(result.value==='updated')updated++;else added}
+        if(result.status==='fulfilled'){if(result.value==='updated')updated++;else added++;}
         else failed.push({code:batch[index][0],message:String(result.reason?.message||result.reason)});
       });
       toast('Syncing Excel: '+Math.min(offset+batch.length,entries.length)+' / '+entries.length);
