@@ -1583,35 +1583,41 @@ async function setTask(id,k,v){
 }
 function exportExcel(){
   if (!window.XLSX) { toast('Excel library is still loading. Please try again.'); return; }
+
   const columns = [
-    ['Sr.No','srNo'],['Employee Code','code'],['ESIC Number','esicNumber'],['UAN No','uan'],
-    ['Employee Names','name'],['DOJ','doj'],['End of Appointment','doe'],
-    ['Position','designation'],['Company Name','company'],['Contact No','mobile'],
-    ['Qualification','education'],['Date of Birth','dob'],['Email Address','email'],
-    ['PAN Number','pan'],['Aadhar Number','aadhaar'],['Experience','experience'],
-    ['Basic','basic'],['DA','da'],['HRA','hra'],['Adhoc Allow','adhocAllow'],
-    ['Car Allowance','carAllowance'],['CEA','cea'],['Conveyance','conveyance'],
-    ['Medical Allow','medicalAllow'],['Entertainment Allowance','entertainmentAllowance'],
-    ['Variable Pay/Food Allowance','variablePayFoodAllowance'],['Bonus','bonus'],
-    ['Attendance Incentive','attendanceIncentive'],['Executive Allowance','executiveAllowance'],
-    ['Special Allowance / Other','specialAllowanceOther'],['Leave Encashment','leaveEncashment'],
-    ['Washing Allowance / Food Allowance','washingAllowance'],['Gross','gross'],
-    ['PF Registration','pf'],['ESIC Registration','esic'],
-    ['Software Entry','software'],['ID Card','idcard'],['Employment Status','status']
+    ['Sr.No', 'srNo'],
+    ['Employee Code', 'code'],
+    ['Employee Name', 'name'],
+    ['Mobile Number', 'mobile'],
+    ['Company Name', 'company'],
+    ['PF Registration', 'pf'],
+    ['ESIC Registration', 'esic'],
+    ['Software Entry', 'software'],
+    ['ID Card', 'idcard']
   ];
+
   const makeSheet = list => {
     const rows = list.map((employee, index) => {
       const row = {};
-      columns.forEach(([label,key]) => row[label] = employee[key] ?? '');
+      columns.forEach(([label, key]) => row[label] = employee[key] ?? '');
       row['Sr.No'] = index + 1;
       return row;
     });
-    return XLSX.utils.json_to_sheet(rows, { header: columns.map(x=>x[0]) });
+    return XLSX.utils.json_to_sheet(rows, { header: columns.map(x => x[0]) });
   };
+
   const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Active')), 'Active Emplyoee');
-  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Left')), 'Left');
-  XLSX.writeFile(workbook, 'HR_Operations_Employees.xlsx');
+  XLSX.utils.book_append_sheet(
+    workbook,
+    makeSheet(employees.filter(e => e.status === 'Active')),
+    'Active Employees'
+  );
+  XLSX.utils.book_append_sheet(
+    workbook,
+    makeSheet(employees.filter(e => e.status === 'Left')),
+    'Left Employees'
+  );
+  XLSX.writeFile(workbook, 'HR_Four_Task_Tracking_Report.xlsx');
 }
 
 function download(content,name,type){
