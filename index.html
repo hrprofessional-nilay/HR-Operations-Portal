@@ -1197,6 +1197,177 @@ tbody tr:hover{background:#f8fbff}
   .footer-company{font-size:22px;text-align:center;white-space:normal}
 }
 
+
+/* Structural layout repair: sidebar + content + true full-width footer */
+:root{--portal-sidebar-width:232px;--portal-footer-height:104px}
+html,body{
+  width:100%;
+  max-width:100%;
+  margin:0;
+  overflow-x:clip!important;
+}
+.app{
+  display:grid!important;
+  grid-template-columns:var(--portal-sidebar-width) minmax(0,1fr);
+  grid-template-rows:minmax(calc(100vh - var(--portal-footer-height)),auto) auto;
+  align-items:stretch;
+  width:100%;
+  max-width:100%;
+  min-height:100vh;
+  overflow-x:clip!important;
+}
+.side{
+  position:sticky!important;
+  top:0!important;
+  grid-column:1;
+  grid-row:1;
+  align-self:start;
+  width:var(--portal-sidebar-width)!important;
+  min-width:0;
+  height:100vh!important;
+  max-height:100vh;
+  inset:auto!important;
+}
+.main{
+  grid-column:2;
+  grid-row:1;
+  width:100%!important;
+  max-width:100%;
+  min-width:0!important;
+  min-height:calc(100vh - var(--portal-footer-height))!important;
+  height:auto;
+  margin:0!important;
+  overflow-x:clip;
+}
+.content{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  margin:0;
+}
+.content>.page.active{min-width:0;max-width:100%}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto}
+.site-footer{
+  box-sizing:border-box;
+  grid-column:1 / -1;
+  grid-row:2;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0;
+  min-height:var(--portal-footer-height);
+  margin:0!important;
+  padding:22px clamp(22px,4vw,64px);
+  display:flex;
+  align-items:center;
+  justify-content:stretch;
+  overflow:hidden;
+  isolation:isolate;
+  border:0;
+  border-radius:0;
+  background:linear-gradient(105deg,#1746b5 0%,#087eb5 28%,#0da78e 55%,#e7a33a 78%,#e66e64 100%);
+}
+.site-footer:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,255,255,.14),transparent 34%,rgba(255,255,255,.11));
+}
+.site-footer:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:230px;
+  height:230px;
+  right:-55px;
+  top:-155px;
+  border:1px solid rgba(255,255,255,.23);
+  border-radius:50%;
+  box-shadow:0 0 0 22px rgba(255,255,255,.055),0 0 0 44px rgba(255,255,255,.035);
+  pointer-events:none;
+}
+.footer-legal{
+  box-sizing:border-box;
+  width:100%;
+  max-width:1600px;
+  min-height:60px;
+  margin:0 auto;
+  padding:0 clamp(8px,2vw,30px);
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  color:#fff;
+  text-align:left;
+  font:700 13px/1.4 "DM Sans",sans-serif;
+  letter-spacing:.1em;
+  text-shadow:0 1px 3px rgba(10,35,70,.16);
+}
+.footer-legal>div:first-child{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:rgba(255,255,255,.97);
+  white-space:nowrap;
+  text-transform:uppercase;
+  font-size:12px;
+  letter-spacing:.13em;
+}
+.footer-legal>div:first-child:before{
+  content:"";
+  display:inline-block;
+  flex:0 0 26px;
+  width:26px;
+  height:2px;
+  border-radius:3px;
+  background:#ffe09b;
+  box-shadow:0 0 12px rgba(255,224,155,.55);
+}
+.footer-company{
+  margin:0;
+  color:#fff;
+  text-align:right;
+  white-space:nowrap;
+  font:800 clamp(22px,2.3vw,30px)/1.15 "Plus Jakarta Sans",sans-serif;
+  letter-spacing:.005em;
+  text-shadow:0 2px 10px rgba(20,45,80,.18);
+}
+@media(max-width:850px){
+  :root{--portal-sidebar-width:218px;--portal-footer-height:100px}
+  .side{width:var(--portal-sidebar-width)!important}
+  .main{min-height:calc(100vh - var(--portal-footer-height))!important}
+  .site-footer{padding:18px 22px}
+  .footer-legal{padding:0 8px;gap:18px}
+  .footer-company{font-size:22px}
+}
+@media(max-width:650px){
+  :root{--portal-sidebar-width:68px;--portal-footer-height:102px}
+  .side{width:var(--portal-sidebar-width)!important}
+  .main{min-height:calc(100vh - var(--portal-footer-height))!important}
+  .site-footer{padding:16px 14px}
+  .footer-legal{
+    min-height:70px;
+    flex-direction:column;
+    justify-content:center;
+    gap:9px;
+    padding:0;
+    text-align:center;
+  }
+  .footer-legal>div:first-child{
+    font-size:9px;
+    letter-spacing:.1em;
+    justify-content:center;
+  }
+  .footer-legal>div:first-child:before{width:16px;flex-basis:16px}
+  .footer-company{font-size:22px;text-align:center;white-space:normal}
+}
+
 </style></head>
 <body>
 
@@ -1235,8 +1406,9 @@ tbody tr:hover{background:#f8fbff}
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
 <section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export employee records as an Excel workbook (.xlsx), with separate sheets for all, active and left employees.</p><button class="btn primary" onclick="exportExcel()"><i class="ti ti-file-spreadsheet"></i> Download employee Excel</button></div></div></section>
 <section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Shared workspace and data backup.</p></div></div><div class="panel"><div class="pb"><h3>Central data storage</h3><p style="color:var(--muted)">Employee records are stored in the shared Turso database and accessed through the authenticated HR Operations API. Sign out when using a shared computer.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button></div></div></section>
+</div></main>
 <footer class="site-footer"><div class="footer-legal"><div>© 2026 All rights reserved</div><div class="footer-company">Reliable HR Solutions</div></div></footer>
-</div></main></div>
+</div>
 <div class="modalback" id="employeeModal"><div class="modal"><div class="mh"><h3 id="modalTitle">Add Employee</h3><button class="iconbtn" onclick="closeEmployee()"><i class="ti ti-x"></i></button></div><form id="employeeForm"><div class="mb"><input type="hidden" id="editId"><div class="formgrid">
 <div class="field"><label>Employee Code *</label><input id="code" required placeholder="e.g. RHS001"></div><div class="field"><label>Employee Name *</label><input id="name" required placeholder="Full name"></div>
 <div class="field"><label>Mobile Number</label><input id="mobile" inputmode="numeric" placeholder="Mobile number"></div><div class="field"><label>Email ID</label><input id="email" type="email" placeholder="Email"></div>
