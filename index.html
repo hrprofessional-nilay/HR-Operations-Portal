@@ -1075,11 +1075,11 @@ tbody tr:hover{background:#f8fbff}
 <div class="stat" style="--tone:#c58219;--tonebg:#fff6e7"><div class="stathead">Pending Tasks <span class="staticon"><i class="ti ti-clock"></i></span></div><div class="statnum" id="sPending">0</div><div class="statnote">PF, ESIC, ID & software</div></div></div>
 <div class="dashgrid"><div class="panel"><div class="ph"><h3><i class="ti ti-users" style="color:var(--brand)"></i> Recently Added Employees</h3><button class="btn ghost" onclick="go('employees')">View all <i class="ti ti-arrow-right"></i></button></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Joining Date</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
 <div class="panel"><div class="ph"><h3><i class="ti ti-clipboard-check" style="color:var(--brand)"></i> HR Task Summary</h3></div><div class="pb" id="taskSummary"></div></div></div></section>
-<section class="page" id="page-employees"><div class="welcome"><div><h2>Employee Directory</h2><p>Search, update and manage employee records.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="toolbar"><div class="search"><i class="ti ti-search"></i><input id="empSearch" placeholder="Search name, employee code, mobile..." oninput="renderEmployees()"></div><select id="empStatus" onchange="renderEmployees()"><option value="">All statuses</option><option>Active</option><option>Left</option></select><button class="btn ghost" onclick="exportCSV()"><i class="ti ti-download"></i> Export CSV</button><label class="btn ghost" for="csvFile"><i class="ti ti-upload"></i> Import CSV</label><input id="csvFile" type="file" accept=".csv" hidden onchange="importCSV(event)"></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Mobile</th><th>DOJ</th><th>Employment</th><th>PF</th><th>ESIC</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div><div id="empEmpty" class="empty" hidden>No employee records yet. Add your first employee.</div></div></section>
+<section class="page" id="page-employees"><div class="welcome"><div><h2>Employee Directory</h2><p>Search, update and manage employee records.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="toolbar"><div class="search"><i class="ti ti-search"></i><input id="empSearch" placeholder="Search name, employee code, mobile..." oninput="renderEmployees()"></div><select id="empStatus" onchange="renderEmployees()"><option value="">All statuses</option><option>Active</option><option>Left</option></select><button class="btn ghost" onclick="exportExcel()"><i class="ti ti-download"></i> Export Excel</button><label class="btn ghost" for="excelFile"><i class="ti ti-upload"></i> Import Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importExcel(event)"></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Mobile</th><th>DOJ</th><th>Employment</th><th>PF</th><th>ESIC</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div><div id="empEmpty" class="empty" hidden>No employee records yet. Add your first employee.</div></div></section>
 <section class="page" id="page-active"><div class="welcome"><div><h2>Active Employees</h2><p>Employees currently on the workforce.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Company</th><th>DOJ</th><th>PF</th><th>ESIC</th></tr></thead><tbody id="activeRows"></tbody></table></div></div></section>
 <section class="page" id="page-left"><div class="welcome"><div><h2>Left Employees</h2><p>Past employee records retained for reference.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Company</th><th>DOJ</th><th>DOE</th><th>Action</th></tr></thead><tbody id="leftRows"></tbody></table></div></div></section>
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
-<section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export all employee records to CSV. Do not upload sensitive personal information to a public repository.</p><button class="btn primary" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Download employee CSV</button></div></div></section>
+<section class="page" id="page-reports"><div class="welcome"><div><h2>Reports & Export</h2><p>Download your current browser data for backup.</p></div></div><div class="panel"><div class="pb"><h3>Employee data</h3><p style="color:var(--muted)">Export employee records as an Excel workbook (.xlsx), with separate sheets for all, active and left employees.</p><button class="btn primary" onclick="exportExcel()"><i class="ti ti-file-spreadsheet"></i> Download employee Excel</button></div></div></section>
 <section class="page" id="page-settings"><div class="welcome"><div><h2>Workspace Settings</h2><p>Manage this browser's preview data.</p></div></div><div class="panel"><div class="pb"><h3>Data storage</h3><p style="color:var(--muted)">Preview data is stored in this browser's local storage. It is not shared with other team members or devices.</p><button class="btn ghost" onclick="backupJSON()"><i class="ti ti-download"></i> Download JSON backup</button> <button class="btn danger" onclick="clearData()"><i class="ti ti-trash"></i> Clear preview data</button></div></div></section>
 <footer class="site-footer"><div class="footer-legal"><div>© 2026 All rights reserved</div><div class="footer-company">Reliable HR Solutions</div></div></footer>
 </div></main></div>
@@ -1091,6 +1091,7 @@ tbody tr:hover{background:#f8fbff}
 <div class="field"><label>Employment Status</label><select id="status"><option>Active</option><option>Left</option></select></div><div class="field"><label>PF Registration</label><select id="pf"><option>Pending</option><option>Done</option><option>NA</option></select></div>
 <div class="field"><label>ESIC Registration</label><select id="esic"><option>Pending</option><option>Done</option><option>NA</option></select></div><div class="field"><label>Software Entry</label><select id="software"><option>Pending</option><option>Done</option><option>NA</option></select></div>
 <div class="field"><label>ID Card</label><select id="idcard"><option>Pending</option><option>Done</option><option>NA</option></select></div></div></div><div class="mf"><button type="button" class="btn ghost" onclick="closeEmployee()">Cancel</button><button class="btn primary" type="submit">Save Employee</button></div></form></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 const KEY='hr_ops_preview_v1';let employees=JSON.parse(localStorage.getItem(KEY)||'[]');
 const titles={dashboard:['Dashboard','Your HR operations at a glance'],employees:['All Employees','Employee directory and records'],active:['Active Employees','Current workforce'],left:['Left Employees','Former employees'],tasks:['Task Tracker','Compliance and onboarding progress'],reports:['Reports & Export','Download and back up your data'],settings:['Settings','Workspace configuration']};
@@ -1111,11 +1112,202 @@ function editEmployee(id){let e=employees.find(x=>x.id===id);if(e)openEmployee(e
 document.getElementById('employeeForm').addEventListener('submit',ev=>{ev.preventDefault();let id=editId.value||crypto.randomUUID(),obj={id};['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'].forEach(k=>obj[k]=document.getElementById(k).value.trim());if(employees.some(e=>e.code.toLowerCase()===obj.code.toLowerCase()&&e.id!==id)){toast('Employee code already exists');return}if(obj.doe)obj.status='Left';let i=employees.findIndex(e=>e.id===id);if(i>=0)employees[i]=obj;else employees.push(obj);closeEmployee();save();toast('Employee saved')});
 function toggleStatus(id){let e=employees.find(x=>x.id===id);if(!e)return;e.status=e.status==='Active'?'Left':'Active';if(e.status==='Left'&&!e.doe)e.doe=new Date().toISOString().slice(0,10);if(e.status==='Active')e.doe='';save();toast(e.status==='Active'?'Employee rejoined':'Employee marked as left')}
 function setTask(id,k,v){let e=employees.find(x=>x.id===id);if(e){e[k]=v;save()}}
-function exportCSV(){let keys=['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'];let lines=[keys.join(','),...employees.map(e=>keys.map(k=>'"'+String(e[k]||'').replace(/"/g,'""')+'"').join(','))];download(lines.join('\r\n'),'hr_employees.csv','text/csv');}
-function download(content,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exportExcel(){
+  if (!window.XLSX) { toast('Excel library is still loading. Please try again.'); return; }
+  const columns = [
+    ['Employee Code','code'],['Candidate Name','name'],['Mobile Number','mobile'],
+    ['Email ID','email'],['Company / Client','company'],['Designation','designation'],
+    ['Date of Joining','doj'],['Date of Exit','doe'],['Employment Status','status'],
+    ['PF Registration','pf'],['ESIC Registration','esic'],['Software Entry','software'],['ID Card','idcard']
+  ];
+  const makeSheet = list => {
+    const rows = list.map(employee => {
+      const row = {};
+      columns.forEach(([label,key]) => row[label] = employee[key] || '');
+      return row;
+    });
+    return XLSX.utils.json_to_sheet(rows, { header: columns.map(x=>x[0]) });
+  };
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, makeSheet(employees), 'All Employees');
+  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Active')), 'Active Employees');
+  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Left')), 'Left Employees');
+  XLSX.writeFile(workbook, 'HR_Operations_Employees.xlsx');
+}
+function download(content,name,type){
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type}));
+  a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 function backupJSON(){download(JSON.stringify(employees,null,2),'hr_operations_backup.json','application/json')}
 function clearData(){if(confirm('Delete all preview records from this browser?')){employees=[];save();toast('Preview data cleared')}}
-function importCSV(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let lines=reader.result.split(/\r?\n/).filter(Boolean);if(lines.length<2){toast('CSV has no employee rows');return}let headers=lines.shift().split(',').map(x=>x.replace(/^"|"$/g,'').trim().toLowerCase());let count=0;for(let line of lines){let vals=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)?.slice(0,-1).map(x=>x.replace(/,$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))||line.split(',');let obj={id:crypto.randomUUID(),status:'Active',pf:'Pending',esic:'Pending',software:'Pending',idcard:'Pending'};headers.forEach((h,i)=>{let k=({ 'employee code':'code','employee_code':'code','candidate name':'name','candidate_name':'name','mobile number':'mobile','mobile':'mobile','email id':'email','email':'email','company':'company','company name':'company','designation':'designation','doj':'doj','date of joining':'doj','doe':'doe'}[h]||h);if(k in obj||['code','name','mobile','email','company','designation','doj','doe'].includes(k))obj[k]=vals[i]||''});if(obj.code&&obj.name&&!employees.some(e=>e.code===obj.code)){employees.push(obj);count++}}save();toast('Imported '+count+' employees')};reader.readAsText(f);ev.target.value=''}
+
+function normaliseHeader(value){
+  return String(value ?? '').toLowerCase().normalize('NFKD')
+    .replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function fieldForHeader(value){
+  const h=normaliseHeader(value);
+  const aliases={
+    'employee code':'code','emp code':'code','employee id':'code','emp id':'code','code':'code',
+    'candidate name':'name','employee name':'name','name':'name',
+    'mobile number':'mobile','contact number':'mobile','phone number':'mobile','mobile':'mobile','phone':'mobile',
+    'email id':'email','email address':'email','email':'email',
+    'company client':'company','company name':'company','client name':'company','company':'company','client':'company',
+    'job title':'designation','designation':'designation',
+    'date of joining':'doj','joining date':'doj','doj':'doj',
+    'date of exit':'doe','date of leaving':'doe','last working day':'doe','exit date':'doe','doe':'doe',
+    'employment status':'status','employee status':'status','status':'status',
+    'pf registration':'pf','pf status':'pf','pf':'pf','uan':'pf',
+    'esic registration':'esic','esic status':'esic','esi registration':'esic','esic number':'esic','esic':'esic','esi':'esic',
+    'software entry':'software','software status':'software',
+    'id card':'idcard','idcard':'idcard','id card status':'idcard'
+  };
+  return aliases[h] || '';
+}
+function excelCellText(value){
+  if(value===null || value===undefined) return '';
+  if(value instanceof Date && !isNaN(value)){
+    return [value.getFullYear(),String(value.getMonth()+1).padStart(2,'0'),String(value.getDate()).padStart(2,'0')].join('-');
+  }
+  if(typeof value==='number' && Number.isFinite(value)) return Number.isInteger(value)?String(value):String(value);
+  return String(value).trim();
+}
+function excelDate(value){
+  if(value===null || value===undefined || value==='') return '';
+  if(value instanceof Date && !isNaN(value)) return excelCellText(value);
+  if(typeof value==='number' && window.XLSX){
+    const parsed=XLSX.SSF.parse_date_code(value);
+    if(parsed && parsed.y && parsed.m && parsed.d){
+      return [parsed.y,String(parsed.m).padStart(2,'0'),String(parsed.d).padStart(2,'0')].join('-');
+    }
+  }
+  const text=String(value).trim();
+  if(/^\\d{4}-\\d{1,2}-\\d{1,2}$/.test(text)){
+    const [y,m,d]=text.split('-');return [y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+  }
+  const dmy=text.match(/^(\\d{1,2})[\\/.\\-](\\d{1,2})[\\/.\\-](\\d{4})$/);
+  if(dmy) return [dmy[3],dmy[2].padStart(2,'0'),dmy[1].padStart(2,'0')].join('-');
+  return text;
+}
+function taskState(value, field){
+  const v=String(value??'').trim().toLowerCase();
+  if(['done','complete','completed','yes','registered','active'].includes(v)) return 'Done';
+  if(['na','n a','not applicable'].includes(v)) return 'NA';
+  if(['pending','no','not done',''].includes(v)) return 'Pending';
+  // UAN / ESIC number columns are used only to infer completion; the number itself is not saved.
+  if(field==='pf' || field==='esic') return 'Done';
+  return 'Pending';
+}
+function employmentState(value, fallback){
+  const v=String(value??'').trim().toLowerCase();
+  if(['left','inactive','resigned','ex employee','former','terminated'].includes(v)) return 'Left';
+  if(['active','working','current','present'].includes(v)) return 'Active';
+  return fallback || 'Active';
+}
+async function importExcel(ev){
+  const file=ev.target.files?.[0];
+  if(!file) return;
+  try{
+    if(!window.XLSX) throw new Error('Excel reader did not load. Refresh the page and try again.');
+    const data=await file.arrayBuffer();
+    const workbook=XLSX.read(data,{type:'array',cellDates:true});
+    const importedByCode=new Map();
+    const unsupported=new Set();
+    let rowsRead=0;
+
+    for(const sheetName of workbook.SheetNames){
+      const sheet=workbook.Sheets[sheetName];
+      const grid=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true,blankrows:false});
+      if(!grid.length) continue;
+
+      let headerIndex=-1, mapping=[];
+      for(let r=0;r<Math.min(grid.length,12);r++){
+        const candidate=grid[r].map(fieldForHeader);
+        if(candidate.includes('code') && candidate.includes('name')){
+          headerIndex=r;mapping=candidate;break;
+        }
+      }
+      if(headerIndex<0) continue;
+
+      const sheetLower=normaliseHeader(sheetName);
+      const sheetStatus=sheetLower.includes('left')?'Left':
+        sheetLower.includes('active')?'Active':'Active';
+
+      for(let r=headerIndex+1;r<grid.length;r++){
+        const values=grid[r];
+        if(!values || values.every(v=>v==='' || v===null || v===undefined)) continue;
+        const codeIndex=mapping.indexOf('code');
+        const nameIndex=mapping.indexOf('name');
+        const code=excelCellText(values[codeIndex]).toUpperCase();
+        const name=excelCellText(values[nameIndex]);
+        if(!code || !name) continue;
+
+        const existing=importedByCode.get(code) ||
+          employees.find(e=>String(e.code||'').toUpperCase()===code);
+        const employee={
+          ...(existing||{}),
+          id:existing?.id || crypto.randomUUID(),
+          status:sheetStatus,
+          pf:existing?.pf || 'Pending',
+          esic:existing?.esic || 'Pending',
+          software:existing?.software || 'Pending',
+          idcard:existing?.idcard || 'Pending'
+        };
+
+        mapping.forEach((field,index)=>{
+          const raw=values[index];
+          if(!field){
+            const header=normaliseHeader(grid[headerIndex][index]);
+            if(header) unsupported.add(String(grid[headerIndex][index]).trim());
+            return;
+          }
+          if(field==='status'){
+            employee.status=employmentState(raw,sheetStatus);
+          }else if(field==='doj' || field==='doe'){
+            employee[field]=excelDate(raw);
+          }else if(field==='pf' || field==='esic' || field==='software' || field==='idcard'){
+            employee[field]=taskState(raw,field);
+          }else{
+            employee[field]=excelCellText(raw);
+          }
+        });
+
+        // A sheet named "Left" always represents former employees.
+        if(sheetLower.includes('left')) employee.status='Left';
+        importedByCode.set(code,employee);
+        rowsRead++;
+      }
+    }
+
+    if(importedByCode.size===0){
+      throw new Error('No employee rows found. The workbook needs Employee Code and Candidate Name columns.');
+    }
+
+    let added=0,updated=0;
+    const merged=new Map(employees.map(e=>[String(e.code||'').toUpperCase(),e]));
+    for(const [code,employee] of importedByCode){
+      if(merged.has(code)) updated++; else added++;
+      merged.set(code,employee);
+    }
+    employees=[...merged.values()];
+    save();
+    toast('Excel import complete: '+added+' added, '+updated+' updated');
+
+    if(unsupported.size){
+      const examples=[...unsupported].slice(0,8).join(', ');
+      alert('Imported '+rowsRead+' employee rows.\\n\\nThese columns are not stored by the current portal and were skipped: '+examples+
+        (unsupported.size>8?' and others.':'')+
+        '\\n\\nAadhaar, PAN and other sensitive ID numbers are intentionally not imported. We can add approved extra fields separately.');
+    }
+  }catch(error){
+    console.error(error);
+    alert(error.message || 'Could not read this Excel workbook.');
+  }finally{
+    ev.target.value='';
+  }
+}
 document.getElementById('employeeModal').addEventListener('click',e=>{if(e.target.id==='employeeModal')closeEmployee()});
 renderAll();
 </script></body></html>
