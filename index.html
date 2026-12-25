@@ -1139,7 +1139,21 @@ function exportExcel(){
     return XLSX.utils.json_to_sheet(rows, { header: columns.map(x=>x[0]) });
   };
   const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_shefunction normaliseHeader(value){
+  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Active')), 'Active Emplyoee');
+  XLSX.utils.book_append_sheet(workbook, makeSheet(employees.filter(e=>e.status==='Left')), 'Left');
+  XLSX.writeFile(workbook, 'HR_Operations_Employees.xlsx');
+}
+
+function download(content,name,type){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  a.href=url;a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function backupJSON(){download(JSON.stringify(employees,null,2),'hr_operations_backup.json','application/json')}
+function clearData(){if(confirm('Delete all preview records from this browser?')){employees=[];save();toast('Preview data cleared')}}
+
+function normaliseHeader(value){
   return String(value ?? '').toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
@@ -1165,7 +1179,7 @@ function fieldForHeader(value){
     'experience':'experience',
     'basic':'basic','da':'da','hra':'hra',
     'adhoc allow':'adhocAllow','adhoc allowance':'adhocAllow',
-    'car alloawance':'carAllowance','car allowance':'carAllowance','car allo wance':'carAllowance',
+    'car alloawance':'carAllowance','car allowance':'carAllowance',
     'cea':'cea','conveyance':'conveyance',
     'medical allow':'medicalAllow','medical allowance':'medicalAllow',
     'entertainment allowance':'entertainmentAllowance',
@@ -1205,12 +1219,12 @@ function excelDate(value){
       return [parsed.y,String(parsed.m).padStart(2,'0'),String(parsed.d).padStart(2,'0')].join('-');
     }
   }
-  const text=String(value).trim();
-  let m=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if(m) return [m[1],m[2].padStart(2,'0'),m[3].padStart(2,'0')].join('-');
-  m=text.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
-  if(m) return [m[3],m[1].padStart(2,'0'),m[2].padStart(2,'0')].join('-');
-  return text;
+  const valueText=String(value).trim();
+  let match=valueText.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(match) return [match[1],match[2].padStart(2,'0'),match[3].padStart(2,'0')].join('-');
+  match=valueText.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  if(match) return [match[3],match[1].padStart(2,'0'),match[2].padStart(2,'0')].join('-');
+  return valueText;
 }
 function taskState(value){
   const v=String(value??'').trim().toLowerCase();
@@ -1232,15 +1246,14 @@ function importExcel(ev){
     if(!window.XLSX) throw new Error('Excel reader did not load. Refresh the page and try again.');
     const workbook=XLSX.read(file,{type:'array',cellDates:true});
     const importedByCode=new Map();
-    const unsupported=new Set();
-    let rowsRead=0, skippedRows=0, recognisedSheets=0;
+    let rowsRead=0,skippedRows=0,recognisedSheets=0;
 
     for(const sheetName of workbook.SheetNames){
       const sheet=workbook.Sheets[sheetName];
       const grid=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true,blankrows:false});
       if(!grid.length) continue;
 
-      let headerIndex=-1, mapping=[];
+      let headerIndex=-1,mapping=[];
       for(let r=0;r<Math.min(grid.length,30);r++){
         const candidate=grid[r].map(fieldForHeader);
         if(candidate.includes('code') && candidate.includes('name')){
@@ -1259,16 +1272,9 @@ function importExcel(ev){
         const values=grid[r]||[];
         if(values.every(v=>v==='' || v===null || v===undefined)) continue;
 
-        const codeIndex=mapping.indexOf('code');
-        const nameIndex=mapping.indexOf('name');
-        const code=excelCellText(values[codeIndex]).toUpperCase();
-        const name=excelCellText(values[nameIndex]);
-
-        // Do not invent an employee code or guess shifted columns.
-        if(!code || !name){
-          if(values.some(v=>v!=='' && v!==null && v!==undefined)) skippedRows++;
-          continue;
-        }
+        const code=excelCellText(values[mapping.indexOf('code')]).toUpperCase();
+        const name=excelCellText(values[mapping.indexOf('name')]);
+        if(!code || !name){skippedRows++;continue;}
 
         const existing=importedByCode.get(code) ||
           employees.find(e=>String(e.code||'').toUpperCase()===code);
@@ -1283,32 +1289,18 @@ function importExcel(ev){
         };
 
         mapping.forEach((field,index)=>{
-          if(!field){
-            const rawHeader=String(grid[headerIndex][index]??'').trim();
-            if(rawHeader) unsupported.add(rawHeader);
-            return;
-          }
+          if(!field) return;
           const raw=values[index];
-          if(field==='status'){
-            employee.status=employmentState(raw,sheetStatus);
-          }else if(field==='doj' || field==='doe' || field==='dob'){
-            employee[field]=excelDate(raw);
-          }else if(['pf','esic','software','idcard'].includes(field)){
-            employee[field]=taskState(raw);
-          }else{
-            employee[field]=excelCellText(raw);
-          }
+          if(field==='status') employee.status=employmentState(raw,sheetStatus);
+          else if(field==='doj' || field==='doe' || field==='dob') employee[field]=excelDate(raw);
+          else if(['pf','esic','software','idcard'].includes(field)) employee[field]=taskState(raw);
+          else employee[field]=excelCellText(raw);
         });
 
-        // Infer registration status from the source identifiers only when
-        // the workbook does not contain explicit task-status columns.
-        if(!hasPfColumn){
-          employee.pf=String(employee.uan||'').trim()?'Done':'Pending';
-        }
+        if(!hasPfColumn) employee.pf=String(employee.uan||'').trim()?'Done':'Pending';
         if(!hasEsicColumn){
-          const esicValue=String(employee.esicNumber||'').trim();
-          employee.esic= !esicValue ? 'Pending' :
-            ['na','n/a','not applicable'].includes(esicValue.toLowerCase()) ? 'NA' : 'Done';
+          const esicValue=String(employee.esicNumber||'').trim().toLowerCase();
+          employee.esic=!esicValue?'Pending':(['na','n/a','not applicable'].includes(esicValue)?'NA':'Done');
         }
 
         if(sheetLower.includes('left')) employee.status='Left';
@@ -1317,12 +1309,8 @@ function importExcel(ev){
       }
     }
 
-    if(!recognisedSheets){
-      throw new Error('No supported employee sheet found. Expected Employee Code and Employee Names / Employee Name columns.');
-    }
-    if(importedByCode.size===0){
-      throw new Error('No valid employee rows found. Each row must contain both Employee Code and Employee Name.');
-    }
+    if(!recognisedSheets) throw new Error('No supported employee sheets found. Expected Employee Code and Employee Names columns.');
+    if(!importedByCode.size) throw new Error('No valid employee rows found. Each row must have Employee Code and Employee Name.');
 
     let added=0,updated=0;
     const merged=new Map(employees.map(e=>[String(e.code||'').toUpperCase(),e]));
@@ -1334,34 +1322,9 @@ function importExcel(ev){
     save();
     toast('Excel import complete: '+added+' added, '+updated+' updated');
 
-    const messages=[];
-    messages.push('Imported '+rowsRead+' valid employee rows ('+added+' added, '+updated+' updated).');
-    if(skippedRows){
-      messages.push(skippedRows+' non-empty row(s) were skipped because Employee Code or Employee Name was blank. Check the Left sheet and correct those rows before importing again.');
-    }
-    if(unsupported.size){
-      messages.push('Unmapped columns: '+[...unsupported].slice(0,12).join(', ')+(unsupported.size>12?' and others.':''));
-    }
+    const messages=['Imported '+rowsRead+' valid rows: '+added+' added, '+updated+' updated.'];
+    if(skippedRows) messages.push(skippedRows+' non-empty row(s) were skipped because Employee Code or Employee Name was blank. Correct these rows in Excel and import again.');
     if(messages.length>1) alert(messages.join('\n\n'));
-  }catch(error){
-    console.error(error);
-    alert(error.message || 'Could not read this Excel workbook.');
-  }finally{
-    ev.target.value='';
-  }
-}
-code,employee);
-    }
-    employees=[...merged.values()];
-    save();
-    toast('Excel import complete: '+added+' added, '+updated+' updated');
-
-    if(unsupported.size){
-      const examples=[...unsupported].slice(0,8).join(', ');
-      alert('Imported '+rowsRead+' employee rows.\\n\\nThese columns are not stored by the current portal and were skipped: '+examples+
-        (unsupported.size>8?' and others.':'')+
-        '\\n\\nAadhaar, PAN and other sensitive ID numbers are intentionally not imported. We can add approved extra fields separately.');
-    }
   }catch(error){
     console.error(error);
     alert(error.message || 'Could not read this Excel workbook.');
