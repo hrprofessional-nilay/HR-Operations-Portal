@@ -1874,7 +1874,9 @@ async function importExcel(ev){
         const code=excelCellText(values[mapping.indexOf('code')]).toUpperCase();
         const name=excelCellText(values[mapping.indexOf('name')]);
         if(!code||!name){skippedRows++;continue}
-        const employee={code,name,status:sheetStatus,pf:'Pending',esic:'Pending',software:'Pending',idcard:'Pending'};
+        // Only set fields actually present in the workbook. When this is a repeat import,
+        // omitted task fields must retain the values already maintained in the portal.
+        const employee={code,name,status:sheetStatus};
         mapping.forEach((field,index)=>{
           if(!allowedFields.has(field))return;
           const raw=values[index];
@@ -1885,12 +1887,13 @@ async function importExcel(ev){
         });
         if(!hasPfColumn){
           const uanIndex=mapping.indexOf('uan');
-          employee.pf=uanIndex>=0&&excelCellText(values[uanIndex])?'Done':'Pending';
+          const uanValue=uanIndex>=0?excelCellText(values[uanIndex]):'';
+          if(uanValue)employee.pf='Done';
         }
         if(!hasEsicColumn){
           const esicIndex=mapping.indexOf('esicNumber');
           const esicValue=esicIndex>=0?excelCellText(values[esicIndex]).toLowerCase():'';
-          employee.esic=!esicValue?'Pending':(['na','n/a','not applicable'].includes(esicValue)?'NA':'Done');
+          if(esicValue)employee.esic=['na','n/a','not applicable'].includes(esicValue)?'NA':'Done';
         }
         if(sheetLower.includes('left'))employee.status='Left';
         importedByCode.set(code,employee);rowsRead++;
