@@ -1429,6 +1429,22 @@ html,body{
 th.select-col,td.select-col{width:38px;min-width:38px;padding-left:15px;padding-right:8px}
 @media(max-width:650px){.bulk-actions{align-items:flex-start;flex-direction:column;padding:12px}.bulk-buttons{width:100%}.bulk-buttons .btn{flex:1}}
 
+
+/* Clear text labels for employee row actions */
+.row-actions{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.row-action-btn{
+  min-height:30px!important;
+  padding:6px 10px!important;
+  border-radius:8px!important;
+  font:700 10px/1.2 "Nunito",sans-serif!important;
+  color:#315a9f!important;
+  border:1px solid #dce5f2!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+.row-action-btn:hover{background:#eef5ff!important;border-color:#b9d1f6!important;color:#1749a4!important}
+@media(max-width:650px){.row-action-btn{padding:6px 8px!important;font-size:9px!important}}
+
 </style></head>
 <body>
 
@@ -1558,7 +1574,8 @@ let selectedEmployeeIds = new Set();
 function row(e){
   const id=String(e.id);
   const checked=selectedEmployeeIds.has(id)?' checked':'';
-  return '<tr><td class="select-col"><input class="row-select" type="checkbox" aria-label="Select '+esc(e.name)+'" value="'+esc(id)+'"'+checked+' onchange="toggleEmployeeSelection(this.value,this.checked)"></td><td><div class="person"><div class="mini">'+initials(e.name)+'</div><div><div class="pname">'+esc(e.name)+'</div><div class="subtext">'+esc(e.designation)+'</div></div></div></td><td>'+esc(e.code)+'</td><td>'+esc(e.mobile)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.status)+'</td><td>'+badge(e.pf)+'</td><td>'+badge(e.esic)+'</td><td><div class="actions"><button class="iconbtn" type="button" title="Edit" data-employee-id="'+esc(id)+'" onclick="editEmployee(this.dataset.employeeId)"><i class="ti ti-edit"></i></button><button class="iconbtn" type="button" title="Mark left / active" data-employee-id="'+esc(id)+'" onclick="toggleStatus(this.dataset.employeeId)"><i class="ti ti-user-switch"></i></button></div></td></tr>';
+  const statusAction=e.status==='Left'?'Rejoin':'Mark Left';
+  return '<tr><td class="select-col"><input class="row-select" type="checkbox" aria-label="Select '+esc(e.name)+'" value="'+esc(id)+'"'+checked+' onchange="toggleEmployeeSelection(this.value,this.checked)"></td><td><div class="person"><div class="mini">'+initials(e.name)+'</div><div><div class="pname">'+esc(e.name)+'</div><div class="subtext">'+esc(e.designation)+'</div></div></div></td><td>'+esc(e.code)+'</td><td>'+esc(e.mobile)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.status)+'</td><td>'+badge(e.pf)+'</td><td>'+badge(e.esic)+'</td><td><div class="actions row-actions"><button class="btn ghost row-action-btn" type="button" data-employee-id="'+esc(id)+'" onclick="editEmployee(this.dataset.employeeId)">Edit</button><button class="btn ghost row-action-btn" type="button" data-employee-id="'+esc(id)+'" onclick="toggleStatus(this.dataset.employeeId)">'+statusAction+'</button></div></td></tr>';
 }
 function renderEmployees(){
   const q=(document.getElementById('empSearch')?.value||'').toLowerCase();
