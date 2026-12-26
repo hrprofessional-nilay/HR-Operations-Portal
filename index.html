@@ -1417,6 +1417,18 @@ html,body{
   .footer-company{font-size:21px}
 }
 
+
+/* Bulk employee task completion */
+.bulk-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-2px 0 14px;padding:12px 15px;border:1px solid #cbdcfb;border-radius:12px;background:linear-gradient(100deg,#eff6ff 0%,#f0fdfa 100%)}
+.bulk-actions[hidden]{display:none!important}
+.bulk-info{display:flex;flex-direction:column;gap:2px}
+.bulk-info strong{font-size:13px;color:#1749a4}
+.bulk-info span{font-size:10px;color:#718096}
+.bulk-buttons{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row-select{width:16px!important;height:16px!important;padding:0!important;margin:0;accent-color:#2563eb;cursor:pointer;box-shadow:none!important}
+th.select-col,td.select-col{width:38px;min-width:38px;padding-left:15px;padding-right:8px}
+@media(max-width:650px){.bulk-actions{align-items:flex-start;flex-direction:column;padding:12px}.bulk-buttons{width:100%}.bulk-buttons .btn{flex:1}}
+
 </style></head>
 <body>
 
@@ -1449,7 +1461,7 @@ html,body{
 <div class="stat" style="--tone:#c58219;--tonebg:#fff6e7"><div class="stathead">Pending Tasks <span class="staticon"><i class="ti ti-clock"></i></span></div><div class="statnum" id="sPending">0</div><div class="statnote">PF, ESIC, ID & software</div></div></div>
 <div class="dashgrid"><div class="panel"><div class="ph"><h3><i class="ti ti-users" style="color:var(--brand)"></i> Recently Added Employees</h3><button class="btn ghost" onclick="go('employees')">View all <i class="ti ti-arrow-right"></i></button></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Joining Date</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
 <div class="panel"><div class="ph"><h3><i class="ti ti-clipboard-check" style="color:var(--brand)"></i> HR Task Summary</h3></div><div class="pb" id="taskSummary"></div></div></div></section>
-<section class="page" id="page-employees"><div class="welcome"><div><h2>Employee Directory</h2><p>Search, update and manage employee records.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="toolbar"><div class="search"><i class="ti ti-search"></i><input id="empSearch" placeholder="Search name, employee code, mobile..." oninput="renderEmployees()"></div><select id="empStatus" onchange="renderEmployees()"><option value="">All statuses</option><option>Active</option><option>Left</option></select><button class="btn ghost" onclick="exportExcel()"><i class="ti ti-download"></i> Export Excel</button><label class="btn ghost" for="excelFile"><i class="ti ti-upload"></i> Import Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importExcel(event)"></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Mobile</th><th>DOJ</th><th>Employment</th><th>PF</th><th>ESIC</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div><div id="empEmpty" class="empty" hidden>No employee records yet. Add your first employee.</div></div></section>
+<section class="page" id="page-employees"><div class="welcome"><div><h2>Employee Directory</h2><p>Search, update and manage employee records.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="toolbar"><div class="search"><i class="ti ti-search"></i><input id="empSearch" placeholder="Search name, employee code, mobile..." oninput="renderEmployees()"></div><select id="empStatus" onchange="renderEmployees()"><option value="">All statuses</option><option>Active</option><option>Left</option></select><button class="btn ghost" onclick="exportExcel()"><i class="ti ti-download"></i> Export Excel</button><label class="btn ghost" for="excelFile"><i class="ti ti-upload"></i> Import Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv" hidden onchange="importExcel(event)"></div><div class="bulk-actions" id="bulkActions" hidden><div class="bulk-info"><strong id="bulkSelectedCount">0 selected</strong><span>Selected employees</span></div><div class="bulk-buttons"><button class="btn primary" id="bulkMarkDoneBtn" onclick="bulkMarkTasksDone()"><i class="ti ti-checks"></i> Mark all 4 tasks Done</button><button class="btn ghost" onclick="clearEmployeeSelection()">Clear selection</button></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th class="select-col"><input class="row-select" type="checkbox" id="selectAllEmployees" aria-label="Select all visible employees" onchange="toggleVisibleEmployees(this.checked)"></th><th>Employee</th><th>Code</th><th>Mobile</th><th>DOJ</th><th>Employment</th><th>PF</th><th>ESIC</th><th>Actions</th></tr></thead><tbody id="employeeRows"></tbody></table></div><div id="empEmpty" class="empty" hidden>No employee records yet. Add your first employee.</div></div></section>
 <section class="page" id="page-active"><div class="welcome"><div><h2>Active Employees</h2><p>Employees currently on the workforce.</p></div><button class="btn primary" onclick="openEmployee()"><i class="ti ti-plus"></i> Add Employee</button></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Company</th><th>DOJ</th><th>PF</th><th>ESIC</th></tr></thead><tbody id="activeRows"></tbody></table></div></div></section>
 <section class="page" id="page-left"><div class="welcome"><div><h2>Left Employees</h2><p>Past employee records retained for reference.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Company</th><th>DOJ</th><th>DOE</th><th>Action</th></tr></thead><tbody id="leftRows"></tbody></table></div></div></section>
 <section class="page" id="page-tasks"><div class="welcome"><div><h2>HR Task Tracker</h2><p>Track PF, ESIC, software entry and ID card progress.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>PF Registration</th><th>ESIC Registration</th><th>Software Entry</th><th>ID Card</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
@@ -1541,8 +1553,105 @@ function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style
 function esc(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function badge(v){return '<span class="pill '+(v==='Done'?'done':v==='NA'?'left':'pending')+'">'+esc(v||'Pending')+'</span>'}
 function initials(n){return String(n||'?').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}
-function row(e,extra=''){return '<tr><td><div class="person"><div class="mini">'+initials(e.name)+'</div><div><div class="pname">'+esc(e.name)+'</div><div class="subtext">'+esc(e.designation)+'</div></div></div></td><td>'+esc(e.code)+'</td><td>'+esc(e.mobile)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.status)+'</td><td>'+badge(e.pf)+'</td><td>'+badge(e.esic)+'</td><td><div class="actions"><button class="iconbtn" title="Edit" onclick="editEmployee(\''+e.id+'\')"><i class="ti ti-edit"></i></button><button class="iconbtn" title="Mark left / active" onclick="toggleStatus(\''+e.id+'\')"><i class="ti ti-user-switch"></i></button></div></td></tr>'}
-function renderEmployees(){let q=(document.getElementById('empSearch')?.value||'').toLowerCase(),st=document.getElementById('empStatus')?.value||'';let arr=employees.filter(e=>(!st||e.status===st)&&[e.name,e.code,e.mobile,e.company].join(' ').toLowerCase().includes(q));document.getElementById('employeeRows').innerHTML=arr.map(row).join('');document.getElementById('empEmpty').hidden=arr.length>0}
+
+let selectedEmployeeIds = new Set();
+function row(e){
+  const id=String(e.id);
+  const checked=selectedEmployeeIds.has(id)?' checked':'';
+  return '<tr><td class="select-col"><input class="row-select" type="checkbox" aria-label="Select '+esc(e.name)+'" value="'+esc(id)+'"'+checked+' onchange="toggleEmployeeSelection(this.value,this.checked)"></td><td><div class="person"><div class="mini">'+initials(e.name)+'</div><div><div class="pname">'+esc(e.name)+'</div><div class="subtext">'+esc(e.designation)+'</div></div></div></td><td>'+esc(e.code)+'</td><td>'+esc(e.mobile)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.status)+'</td><td>'+badge(e.pf)+'</td><td>'+badge(e.esic)+'</td><td><div class="actions"><button class="iconbtn" title="Edit" onclick="editEmployee(\\''+id+'\\')"><i class="ti ti-edit"></i></button><button class="iconbtn" title="Mark left / active" onclick="toggleStatus(\\''+id+'\\')"><i class="ti ti-user-switch"></i></button></div></td></tr>';
+}
+function renderEmployees(){
+  const q=(document.getElementById('empSearch')?.value||'').toLowerCase();
+  const st=document.getElementById('empStatus')?.value||'';
+  const visible=employees.filter(e=>(!st||e.status===st)&&[e.name,e.code,e.mobile,e.company].join(' ').toLowerCase().includes(q));
+  document.getElementById('employeeRows').innerHTML=visible.map(row).join('');
+  document.getElementById('empEmpty').hidden=visible.length>0;
+  const bar=document.getElementById('bulkActions');
+  const count=document.getElementById('bulkSelectedCount');
+  const selectAll=document.getElementById('selectAllEmployees');
+  if(count)count.textContent=selectedEmployeeIds.size+' selected';
+  if(bar)bar.hidden=selectedEmployeeIds.size===0;
+  if(selectAll){
+    const selectedVisible=visible.filter(e=>selectedEmployeeIds.has(String(e.id))).length;
+    selectAll.checked=visible.length>0&&selectedVisible===visible.length;
+    selectAll.indeterminate=selectedVisible>0&&selectedVisible<visible.length;
+  }
+}
+function toggleEmployeeSelection(id,checked){
+  if(checked)selectedEmployeeIds.add(String(id));
+  else selectedEmployeeIds.delete(String(id));
+  renderEmployees();
+}
+function toggleVisibleEmployees(checked){
+  const q=(document.getElementById('empSearch')?.value||'').toLowerCase();
+  const st=document.getElementById('empStatus')?.value||'';
+  const visible=employees.filter(e=>(!st||e.status===st)&&[e.name,e.code,e.mobile,e.company].join(' ').toLowerCase().includes(q));
+  visible.forEach(e=>{
+    if(checked)selectedEmployeeIds.add(String(e.id));
+    else selectedEmployeeIds.delete(String(e.id));
+  });
+  renderEmployees();
+}
+function clearEmployeeSelection(){
+  selectedEmployeeIds.clear();
+  renderEmployees();
+}
+async function bulkMarkTasksDone(){
+  const selected=employees.filter(e=>selectedEmployeeIds.has(String(e.id)));
+  if(!selected.length){toast('Select at least one employee first');return;}
+  const taskFields=['pf','esic','software','idcard'];
+  const toUpdate=selected.filter(e=>taskFields.some(k=>e[k]!=='Done'));
+  if(!toUpdate.length){
+    toast('All four tasks are already Done for the selected employees');
+    clearEmployeeSelection();
+    return;
+  }
+  if(!confirm('Mark PF, ESIC, Software Entry and ID Card as Done for '+selected.length+' selected employee(s)?\\n\\nThis updates the shared HR database.'))return;
+  const button=document.getElementById('bulkMarkDoneBtn');
+  const original=button.textContent;
+  button.disabled=true;
+  let completed=0;
+  const failed=[];
+  try{
+    const batchSize=8;
+    for(let offset=0;offset<toUpdate.length;offset+=batchSize){
+      const batch=toUpdate.slice(offset,offset+batchSize);
+      const results=await Promise.allSettled(batch.map(async employee=>{
+        const payload={...employee,pf:'Done',esic:'Done',software:'Done',idcard:'Done'};
+        await apiRequest('/api/employees/'+encodeURIComponent(employee.id),{
+          method:'PUT',
+          body:JSON.stringify(payload)
+        });
+        return String(employee.id);
+      }));
+      results.forEach((result,index)=>{
+        if(result.status==='fulfilled'){
+          selectedEmployeeIds.delete(result.value);
+          completed++;
+        }else{
+          failed.push({code:batch[index].code,error:result.reason?.message||'Update failed'});
+        }
+      });
+      button.textContent='Updating '+Math.min(offset+batch.length,toUpdate.length)+' / '+toUpdate.length+'…';
+    }
+    await loadEmployees();
+    if(failed.length){
+      const details=failed.slice(0,8).map(x=>x.code+': '+x.error).join('\\n');
+      alert(completed+' employee(s) updated. '+failed.length+' failed.\\n'+details);
+      toast('Bulk update partially completed');
+    }else{
+      clearEmployeeSelection();
+      toast('All four tasks marked Done for '+completed+' employee(s)');
+    }
+  }catch(error){
+    toast(error.message||'Bulk update failed');
+    await loadEmployees();
+  }finally{
+    button.disabled=false;
+    button.textContent=original;
+    renderEmployees();
+  }
+}
 function renderAll(){let active=employees.filter(e=>e.status==='Active'),left=employees.filter(e=>e.status==='Left'),pending=active.reduce((n,e)=>n+['pf','esic','software','idcard'].filter(k=>e[k]==='Pending').length,0);sTotal.textContent=employees.length;sActive.textContent=active.length;sLeft.textContent=left.length;sPending.textContent=pending;recentRows.innerHTML=[...employees].slice(-5).reverse().map(e=>'<tr><td><div class="person"><div class="mini">'+initials(e.name)+'</div><b>'+esc(e.name)+'</b></div></td><td>'+esc(e.code)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.status)+'</td></tr>').join('')||'<tr><td colspan="4" class="empty">No employees added yet</td></tr>';taskSummary.innerHTML=[['PF Registration','pf'],['ESIC Registration','esic'],['Software Entry','software'],['ID Card','idcard']].map(([n,k])=>{let done=active.filter(e=>e[k]==='Done'||e[k]==='NA').length;let pct=active.length?Math.round(done/active.length*100):0;return '<div class="task"><div class="taskico"><i class="ti ti-check"></i></div><div style="flex:1"><div class="taskname">'+n+'</div><div class="tasksub">'+done+' of '+active.length+' completed</div><div class="progress"><span style="width:'+pct+'%"></span></div></div><b class="taskval">'+pct+'%</b></div>'}).join('');renderEmployees();activeRows.innerHTML=active.map(e=>'<tr><td><b>'+esc(e.name)+'</b></td><td>'+esc(e.code)+'</td><td>'+esc(e.company)+'</td><td>'+esc(e.doj)+'</td><td>'+badge(e.pf)+'</td><td>'+badge(e.esic)+'</td></tr>').join('')||'<tr><td colspan="6" class="empty">No active employees</td></tr>';leftRows.innerHTML=left.map(e=>'<tr><td><b>'+esc(e.name)+'</b></td><td>'+esc(e.code)+'</td><td>'+esc(e.company)+'</td><td>'+esc(e.doj)+'</td><td>'+esc(e.doe)+'</td><td><button class="btn ghost" onclick="toggleStatus(\''+e.id+'\')">Rejoin</button></td></tr>').join('')||'<tr><td colspan="6" class="empty">No left employees</td></tr>';taskRows.innerHTML=active.map(e=>'<tr><td><b>'+esc(e.name)+'</b><div class="subtext">'+esc(e.code)+'</div></td>'+['pf','esic','software','idcard'].map(k=>'<td><select onchange="setTask(\''+e.id+'\',\''+k+'\',this.value)"><option '+(e[k]==='Pending'?'selected':'')+'>Pending</option><option '+(e[k]==='Done'?'selected':'')+'>Done</option><option '+(e[k]==='NA'?'selected':'')+'>NA</option></select></td>').join('')+'</tr>').join('')||'<tr><td colspan="5" class="empty">No active employees</td></tr>'}
 function openEmployee(e){document.getElementById('employeeForm').reset();document.getElementById('editId').value=e?.id||'';document.getElementById('modalTitle').textContent=e?'Edit Employee':'Add Employee';['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard'].forEach(k=>document.getElementById(k).value=e?.[k]??({status:'Active',pf:'Pending',esic:'Pending',software:'Pending',idcard:'Pending'}[k]||''));document.getElementById('employeeModal').classList.add('open')}
 function closeEmployee(){document.getElementById('employeeModal').classList.remove('open')}
