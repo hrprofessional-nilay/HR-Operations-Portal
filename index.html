@@ -1631,12 +1631,17 @@ function backupJSON(){download(JSON.stringify(employees,null,2),'hr_operations_b
 function clearData(){if(confirm('Delete all preview records from this browser?')){employees=[];save();toast('Preview data cleared')}}
 
 function normaliseHeader(value){
-  return String(value ?? '').toLowerCase().normalize('NFKD')
+  return String(value ?? '')
+    .replace(/[\u200B-\u200D\uFEFF]/g,'')
+    .replace(/[\r\n\t\u00A0]+/g,' ')
+    .toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f]/g,'')
     .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 }
 function fieldForHeader(value){
   const h=normaliseHeader(value);
+  if ((h.includes('employee') || h.startsWith('emp ')) && h.includes('code')) return 'code';
+  if ((h.includes('employee') || h.startsWith('emp ')) && h.includes('name')) return 'name';
   const aliases={
     'sr no':'srNo','srno':'srNo','serial no':'srNo','serial number':'srNo',
     'employee code':'code','emp code':'code','employee id':'code','emp id':'code','code':'code',
