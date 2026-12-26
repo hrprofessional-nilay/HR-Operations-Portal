@@ -1726,7 +1726,7 @@ async function importExcel(ev){
   const file=ev.target.files?.[0];if(!file)return;
   try{
     if(!window.XLSX)throw new Error('Excel reader did not load. Refresh the page and try again.');
-    const workbook=XLSX.read(file,{type:'array',cellDates:true});
+    const workbook=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});
     const importedByCode=new Map();let rowsRead=0,skippedRows=0,recognisedSheets=0;
     const allowedFields=new Set(['code','name','mobile','email','company','designation','doj','doe','status','pf','esic','software','idcard']);
     for(const sheetName of workbook.SheetNames){
